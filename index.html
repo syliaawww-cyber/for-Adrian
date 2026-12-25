@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100d20;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, white, transparent),
+    radial-gradient(1px 1px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, white, transparent);
+  background-size: 180px 180px;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 65px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tag {
+  color: #e8a9c2;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(38px, 9vw, 65px);
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+h1 span {
+  color: #ef9fbd;
+  font-style: italic;
+}
+
+.subtitle {
+  color: #b1bdc9;
+  font-size: 12px;
+  margin-top: 18px;
+  letter-spacing: 1px;
+}
+
+.heart {
+  font-size: 65px;
+  margin: 40px 0;
+  animation: heartbeat 1.5s infinite;
+  filter: drop-shadow(0 0 20px #f47cae);
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 23px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 50px rgba(0,0,0,.2);
+}
+
+.card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: normal;
+  font-size: 26px;
+  color: #f5b3cb;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #d0c9d9;
+  font-size: 13px;
+  line-height: 2;
+}
+
+button {
+  margin-top: 25px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#e98bad,#bd78a9);
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 25px #d875a866;
+}
+
+#letter {
+  display: none;
+  margin-top: 25px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#typed {
+  white-space: pre-line;
+  min-height: 130px;
+}
+
+.memory {
+  margin-top: 55px;
+}
+
+.memory h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  font-weight: normal;
+  color: #f5b3cb;
+}
+
+.photo {
+  margin: 25px auto;
+  width: 230px;
+  height: 280px;
+  border: 7px solid white;
+  border-radius: 5px;
+  transform: rotate(-3deg);
+  background: linear-gradient(145deg,#333a4c,#bac6ea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 10px 40px #0007;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory p {
+  color: #ccd9ea;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+footer {
+  margin-top: 70px;
+  color: #8aacc8;
+  font-size: 11px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  z-index: 2;
+  pointer-events: none;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+  
+.music-player {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 15px;
+  margin-bottom: 45px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+
+.vinyl {
+  width: 75px;
+  height: 75px;
+  min-width: 75px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #24202d 0px,
+    #24202d 3px,
+    #393342 4px,
+    #24202d 6px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px #ed91b755;
+}
+
+.vinyl-center {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e99bb9;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl.playing {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.music-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.music-title {
+  color: #f4b2cc;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.music-subtitle {
+  color: #c7bdcf;
+  font-size: 10px;
+}
+
+.music-button {
+  margin: 5px 0 0;
+  padding: 8px 15px;
+  font-size: 10px;
+  align-self: flex-start;
+}
+
+  .music-player {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+}
+  
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main class="page">
+
+
+<div class="music-player">
+  <div class="vinyl" id="vinyl">
+    <div class="vinyl-center">♡</div>
+  </div>
+
+  <div class="music-info">
+    <span class="music-title">OUR LITTLE SONG</span>
+    <span class="music-subtitle">A song that reminds me of you ♡</span>
+
+    <button class="music-button" id="musicBtn" type="button">
+  ▶ Play our song
+    </button>
+  </div>
+</div>
+
+<audio id="mySong" loop preload="auto">
+  <source src="ssstik.io_1798206960202.mp3" type="audio/mpeg">
+</audio>
+
+  <br>
+  <div class="tag">A LITTLE SOMETHING FOR YOU</div>
+
+  <h1>To My <span>Favorite</span><br>Person.</h1>
+
+  <p class="subtitle">
+    Glad I Met You
+  </p>
+
+  <div class="heart">♡</div>
+
+  <section class="card">
+    <h2>Haloooo sayangkuuu</h2>
+    <p>
+      Ada sesuatu nih buat km<br>
+      ga terlalu bagus, tapi aku usahain yang terbaik buat kamu
+    </p>
+
+    <button onclick="openLetter()">
+      Diklik ya sayangku, aw sayang aw ♡
+    </button>
+
+    <div id="letter">
+      <h2>Kata Kata Hari Ini Kak Gem Anjay</h2>
+      <p id="typed"></p>
+    </div>
+  </section>
+
+  <section class="memory">
+    <h2>foto nyempil, eheheheh</h2>
+
+    <div class="photo">
+      <!-- Ganti foto-kita.jpg dengan nama foto kalian -->
+      <img src="20261218_152217444.jpg"
+           alt="Our memory"
+           onerror="this.style.display='none';
+           this.parentElement.innerHTML='♡';">
+    </div>
+
+    <p>
+      Every little moment with you<br>
+      deserves to be remembered.
+    </p>
+  </section>
+
+  <button onclick="surprise()">
+    One more surprise ✨
+  </button>
+
+  <footer>
+    TERKHUSUS SAYANGKU ADRIAN ♡
+  </footer>
+</main>
+
+<script>
+
+
+const song = document.getElementById("mySong");
+const vinyl = document.getElementById("vinyl");
+const btn = document.getElementById("musicBtn");
+
+btn.addEventListener("click", async function() {
+
+  if (song.paused) {
+    try {
+      await song.play();
+
+      vinyl.classList.add("playing");
+      btn.textContent = "Ⅱ Pause song";
+
+    } catch (error) {
+      alert("Gagal memutar musik: " + error.message);
+      console.log(error);
+    }
+
+  } else {
+    song.pause();
+    vinyl.classList.remove("playing");
+    btn.textContent = "▶ Play our song";
+  }
+
+});
+
+  
+const message = `Kamu tau ga sebesar apa rasa sayangnya aku sama kamu? ehehe, memang kita baru kenal berapa bulan sih, aku mau bilang, makasih ya sayang udah hadir di hidup aku, adanya kamu bener bener yakinin aku di hubungan kali ini kalo aku pantes buat dapetin orang yang kayak kamu, aku mau setiap hari, setiap jam, setiap menitnya selalu ada kamu, kamu orang yang paling berharga buat aku, aku seneng kamu ada.
+
+Sayang,
+mungkin dua hari belakangan ini kamu lagi sedih, apa yang kamu usahain ga sesuai harapan kamu, aku bingung harus hibur kamu kayak gimana, aku ga mau kamu sedih, ga mau kamu terpuruk. 
+
+Sayang,
+kamu udah ngelakuin yang terbaik kok, walaupun hasilnya kurang memuaskan, bukan berarti yang kamu dapet semalam itu sebagai nilai asli kamu.
+
+Sayang, aku bangga sama kamu, ga peduli menurut orang gimana, aku liat usaha kamu, walaupun rada banggaku ga bisa ngubah apa apa, aku cuma mau kamu tau kalo kamu punya aku juga disini, kamu boleh ngungkapin semua keluh kesah kamu.
+
+Sama kayak lagu Count On Me, u always have my shoulder when u cry, i'll never let go, never say goodbye.
+
+KITA BANTAI KAPAN KAPAN, KASIH PAHAM BOS BOS BOS BOS.
+
+SEMANGAT SAYANGKUUU, CINTAKUUU, GANTENGKUUU
+AKU SAYANG KAMU BANYAK BANYAAAAAKKK
+I love u ♡` ;
+
+let opened = false;
+
+function openLetter() {
+  const letter = document.getElementById("letter");
+  const typed = document.getElementById("typed");
+
+  letter.style.display = "block";
+
+  if (opened) return;
+  opened = true;
+
+  let i = 0;
+
+  function type() {
+    if (i < message.length) {
+      typed.textContent += message.charAt(i);
+      i++;
+      setTimeout(type, 38);
+    }
+  }
+
+  type();
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = ["♡","♥","✧","💗"][Math.floor(Math.random()*4)];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (14+Math.random()*22)+"px";
+  heart.style.color = "#dc7495";
+  heart.style.animationDuration = (4+Math.random()*4)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),8000);
+}
+
+setInterval(createHeart, 650);
+
+function surprise() {
+  for (let i=0; i<35; i++) {
+    setTimeout(createHeart, i*70);
+  }
+
+  alert("One thing I hope you never forget...\n\nYou are loved. More than words can say. ♡");
+}
+</script>
+
+</body>
+</html>
